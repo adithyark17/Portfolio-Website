@@ -5,7 +5,8 @@ import Receipt from "@/components/Receipt";
 import Rosette from "@/components/Rosette";
 import Thread from "@/components/Thread";
 import { Draft } from "@/components/ui";
-import { alsoBuilt, brands, cases, hero, neobank, offers, recommendations, showDrafts, site, stage, stageDrafts, writing } from "@/lib/content";
+import Vinyl from "@/components/Vinyl";
+import { alsoBuilt, brands, cases, hero, music, neobank, offers, recommendations, showDrafts, site, stage, stageDrafts, writing } from "@/lib/content";
 
 const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
@@ -85,10 +86,13 @@ export default function Home() {
       </section>
 
       <section className="pink teaser" data-stop="">
-        <div className="inner">
-          <h2>Everything else goes on the card</h2>
-          <p>Films, food, sport, music, philosophy and a real fondness for credit cards. I keep a statement of it all.</p>
-          <Link className="button" href="/statement">Read the statement</Link>
+        <div className="inner split">
+          <div>
+            <h2>Everything else goes on the card</h2>
+            <p>Films, food, sport, music, philosophy and a real fondness for credit cards. I keep a statement of it all.</p>
+            <Link className="button" href="/statement">Read the statement</Link>
+          </div>
+          {(!music.draft || showDrafts) && <Vinyl link={music.link} note={music.draft ? "Stand-in video. The live site hides the record until you add your link." : undefined} />}
         </div>
       </section>
 

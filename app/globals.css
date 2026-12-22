@@ -117,8 +117,18 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--line); disp
 .brands { margin-top: 24px; }
 .brands li { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 20px; padding: 14px 0; border-top: 1px solid rgb(42 49 146 / 0.22); }
 .brands b { font: 500 20px/1.3 var(--display), sans-serif; } .brands span { color: var(--soft); }
-.teaser .inner { padding-block: 110px; } .teaser p { margin: 20px 0 28px; }
+.teaser .inner { padding-block: 110px; } .teaser .inner > p { margin: 20px 0 28px; }
 .offers p { margin-top: 14px; } .offers .more { margin-top: 4px; }
+
+.vinyl button { display: block; width: 100%; max-width: 440px; text-align: left; touch-action: manipulation; }
+.vinyl svg { display: block; width: 100%; overflow: hidden; }
+.vinyl b { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.vinyl iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; margin-top: 8px; background: var(--carbon); }
+.vinyl small { margin-top: 8px; color: var(--ink); }
+.disc { transform: translateX(62px); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.vinyl button:hover .disc { transform: translateX(78px); } .vinyl.playing .disc { transform: translateX(158px); }
+.spin { transform-origin: 84px 80px; animation: spin 1.8s linear infinite paused; } .playing .spin { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(1turn); } }
 
 .carbon { padding-bottom: 110px; min-height: 1000px; }
 .carbon :focus-visible { outline-color: var(--canary); }
@@ -158,6 +168,36 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--line); disp
 .pending .what { font-weight: 400; } .pending .amount::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid; margin-right: 8px; }
 .balance { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; border-top: 2px solid; border-bottom: 2px solid; padding: 20px 0; margin-bottom: 32px; font: 500 clamp(19px, 2vw, 25px) var(--display), sans-serif; }
 
+.wallet { position: relative; width: min(400px, 100%); aspect-ratio: 1.15; margin: 8px 0 20px; perspective: 1100px; }
+.wallet button { position: absolute; left: 4%; width: 92%; aspect-ratio: 1.586; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1); touch-action: manipulation; }
+.wallet button:hover { transform: translateY(-8px); }
+.wallet .out { top: 14% !important; z-index: 3; transform: rotateY(180deg) !important; }
+.front, .back { position: absolute; inset: 0; border-radius: 16px; padding: 14px 20px; text-align: left; backface-visibility: hidden; background: var(--tone); color: var(--on); }
+.front b { font: 500 20px var(--display), sans-serif; }
+.back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: space-between; padding: 22px 22px 20px; }
+.back i { display: block; font-style: normal; font-size: 14px; }
+.tone0 { --tone: var(--canary); --on: var(--ink); } .tone1 { --tone: var(--white); --on: var(--ink); } .tone2 { --tone: var(--line); --on: var(--white); }
+.pocket { position: absolute; inset: 46% 0 0; z-index: 2; border-radius: 10px 10px 22px 22px; background: var(--carbon); color: var(--white); display: flex; align-items: flex-end; padding: 20px 24px; pointer-events: none; }
+.pocket::before { content: ""; position: absolute; inset: 9px; border: 1.5px dashed rgb(252 252 250 / 0.35); border-radius: 6px 6px 15px 15px; }
+.pocket span { position: relative; }
+
+.edit { width: min(640px, 100%); margin: 8px 0 20px; background: var(--carbon); color: var(--white); border-radius: 16px; padding: clamp(12px, 2vw, 20px); }
+.screen { aspect-ratio: 16 / 9; background: #0d1036; border-radius: 6px; overflow: hidden; } .screen svg, .screen video { display: block; width: 100%; height: 100%; } .screen text { font: 500 92px var(--display), sans-serif; }
+.timeline { position: relative; margin: 16px 0; } .timeline > div { position: relative; display: flex; gap: 3px; height: 52px; }
+.timeline i { font-style: normal; font-size: 14px; flex-basis: 0; padding: 4px 10px; border-radius: 5px; background: rgb(252 252 250 / 0.2); } .timeline .on { background: var(--pink); color: var(--ink); }
+.timeline b { position: absolute; top: -7px; bottom: -7px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--canary); } .timeline b::before { content: ""; position: absolute; top: -4px; left: -5.5px; width: 14px; height: 14px; border-radius: 4px 4px 7px 7px; background: var(--canary); }
+.timeline input { position: absolute; inset: -8px -8px; width: calc(100% + 16px); height: calc(100% + 16px); opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.timeline:focus-within { outline: 3px solid var(--canary); outline-offset: 10px; border-radius: 4px; }
+.edit p { min-height: 3.1em; } .edit p b { font-weight: 600; } .time { display: inline-block; min-width: 82px; color: var(--canary); }
+
+.dilemma { max-width: 640px; margin: 8px 0 20px; }
+.ask { font: 400 clamp(24px, 2.9vw, 36px)/1.2 var(--display), sans-serif; letter-spacing: -0.015em; max-width: 24ch; margin-bottom: 24px; }
+.dilemma [role="group"] { display: flex; gap: 8px; }
+.dilemma button { flex: 1 1 0; min-height: 112px; padding: 16px 12px; border-radius: 16px; font: 500 clamp(19px, 2vw, 25px) var(--display), sans-serif; background: var(--canary); transition: flex-grow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dilemma button + button { background: var(--carbon); color: var(--white); }
+.dilemma [aria-pressed="true"] { flex-grow: 2; }
+.take { min-height: 104px; margin-top: 18px; }
+
 @media (max-width: 1220px) { .hero { padding-inline: var(--gutter) 40px; } }
 @media (max-width: 860px) {
   :root { --gutter: 20px; }
@@ -176,4 +216,4 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--line); disp
   .entries summary { grid-template-columns: 1fr auto; gap: 2px 16px; } .what { grid-column: 1 / -1; } .amount { text-align: right; }
 }
 @media (max-width: 480px) { .days { grid-template-columns: 1fr 1fr; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }

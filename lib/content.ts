@@ -250,18 +250,51 @@ export type Entry = {
   amount: string;
   story: string;
   draft?: boolean;
+  // Something to play with, shown open under the entry.
+  piece?: "wallet" | "edit" | "dilemma";
 };
 
 export const statement: Entry[] = [
-  { what: "The credit card you'd defend in an argument", kind: "Cards", amount: "Pending", story: "Which card, and the best redemption you ever got from it.", draft: true },
+  { what: "Cards I'd defend in an argument", kind: "Cards", amount: "3 in the wallet", story: "Three cards, why each one earns its place, and the best use you ever got from it.", draft: true, piece: "wallet" },
   { what: "TEDxGITAMHyderabad", kind: "Stage", amount: "1 team, from zero", story: "I built the team, picked the speakers and coached the talks." },
+  { what: "Something I cut", kind: "Film", amount: "5 seconds", story: "A short edit of yours as an MP4, and a line on why you made each cut.", draft: true, piece: "edit" },
   { what: "A film that changed your mind", kind: "Film", amount: "Pending", story: "The film, and what you believed before it.", draft: true },
   { what: "Campus sport", kind: "Sport", amount: "15+ events", story: "I led eight or nine sports groups across campuses and organised the events. I also played whatever was on." },
   { what: "A meal worth the flight", kind: "Food", amount: "Pending", story: "The dish, the place, and who you were with.", draft: true },
   { what: "Theatre, music and dance", kind: "Music", amount: "Recurring", story: "This is why a stage feels like home." },
-  { what: "An idea from philosophy or psychology you use at work", kind: "Ideas", amount: "Pending", story: "The idea, and the last time it changed a decision.", draft: true },
+  { what: "An argument I keep having", kind: "Ideas", amount: "Unsettled", story: "The either/or question you'd ask at dinner, and your own answer.", draft: true, piece: "dilemma" },
   { what: "Student magazines, clubs and fellowships", kind: "Community", amount: "Paid in full", story: "I wrote the charters and the handbooks: the quiet part of people doing things together." },
   { what: "A match you still talk about", kind: "Sport", amount: "Pending", story: "Who played, and where you watched it.", draft: true },
   { what: "New cities, old streets", kind: "Travel", amount: "Recurring", story: "New places, and the food that comes with them." },
   { what: "A painting, building or object you'd go back to see", kind: "Art", amount: "Pending", story: "What it is, and why once wasn't enough.", draft: true },
 ];
+
+// The record on the home page. Any YouTube video or playlist link works.
+// This one is a stand-in, so the live site hides the record until draft is false.
+export const music = { draft: true, link: "https://www.youtube.com/watch?v=aqz-KE-bpKQ" };
+
+// Stand-ins below. Replace them, then remove draft from the matching statement entry.
+export const wallet = {
+  cards: [
+    { name: "Card one", why: "Why this one earns its place.", best: "the redemption you still brag about" },
+    { name: "Card two", why: "Why this one earns its place.", best: "the redemption you still brag about" },
+    { name: "Card three", why: "Why this one earns its place.", best: "the redemption you still brag about" },
+  ],
+};
+
+// src is a video in /public, such as "/edit.mp4". length and at are in seconds, under a minute.
+export const film = {
+  src: null as string | null,
+  length: 5,
+  cuts: [
+    { at: 0, title: "First cut.", note: "Why you open here." },
+    { at: 2, title: "Second cut.", note: "What the cut hides or reveals." },
+    { at: 3.5, title: "Last cut.", note: "Why you end here." },
+  ],
+};
+
+export const dilemma = {
+  question: "A machine offers you a perfect life, but none of it is real. Do you plug in?",
+  sides: ["Plug in", "Stay out"],
+  take: "Your answer goes here, in two or three sentences.",
+};

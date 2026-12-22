@@ -17,6 +17,7 @@ All copy and links are in [`lib/content.ts`](lib/content.ts).
 - `draft` entries and "To add" boxes show locally and on previews. Production hides them.
 - `recommendations` hides its section in production while empty.
 - `writing` appears once it has three pieces.
+- `music` is the record on the home page. `wallet`, `film` and `dilemma` are the three things to play with on the statement page. All four hold stand-ins, hidden in production until `draft` comes off.
 - `site.booking` turns the email buttons into calendar links.
 - `public/Adithya_Rajesh_Resume.pdf` is the public résumé, without the phone number.
 

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { site, type Entry } from "@/lib/content";
+import Piece from "./pieces";
 
 export default function Statement({ entries }: { entries: Entry[] }) {
   const [kind, setKind] = useState<string>("Everything");
@@ -12,11 +13,12 @@ export default function Statement({ entries }: { entries: Entry[] }) {
       </div>
       <div className="entries">
         {entries.filter((e) => kind === "Everything" || e.kind === kind).map((e) => (
-          <details key={e.what} className={e.draft ? "pending" : ""}>
+          <details key={e.what} className={e.draft ? "pending" : ""} open={!!e.piece}>
             <summary><span className="what">{e.what}</span><span className="kind">{e.kind}</span><span className="amount">{e.amount}</span></summary>
             <div>
-              <p>{e.draft && "Adi to fill in: "}{e.story}</p>
-              {!e.draft && <a href={`mailto:${site.email}?subject=${encodeURIComponent(`I'd like to dispute: ${e.what}`)}`}>Dispute this transaction</a>}
+              {e.piece && <Piece name={e.piece} />}
+              {(e.draft || !e.piece) && <p>{e.draft && "Adi to fill in: "}{e.story}</p>}
+              {!e.draft && !e.piece && <a href={`mailto:${site.email}?subject=${encodeURIComponent(`I'd like to dispute: ${e.what}`)}`}>Dispute this transaction</a>}
             </div>
           </details>
         ))}
