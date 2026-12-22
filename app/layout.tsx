@@ -1,44 +1,30 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import "./globals.css";
-import { site } from "@/lib/data";
+import { Header } from "@/components/ui";
+import { site } from "@/lib/content";
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jb",
-  subsets: ["latin"],
-  weight: ["500", "700", "800"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+const display = Funnel_Display({ variable: "--display", subsets: ["latin"] });
+const sans = Funnel_Sans({ variable: "--sans", subsets: ["latin"] });
+const host = process.env.VERCEL_ENV === "production" ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_URL;
 
 export const metadata: Metadata = {
-  title: `${site.name} — software engineer · builder`,
-  description: site.metaDescription,
-  openGraph: {
-    title: `${site.name} — software engineer · builder`,
-    description: site.metaDescription,
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary",
-    title: `${site.name} — software engineer · builder`,
-    description: site.metaDescription,
-  },
+  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  openGraph: { type: "website", siteName: site.name, locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
+export const viewport: Viewport = { themeColor: "#fcfcfa", colorScheme: "light" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jetbrains.variable} ${inter.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }
