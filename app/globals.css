@@ -35,7 +35,7 @@ small { font-size: 14px; color: var(--soft); display: block; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 
-main { position: relative; display: block; }
+main { position: relative; display: block; overflow-x: clip; }
 main > section { position: relative; }
 .inner { max-width: 1180px; margin-inline: auto; padding: 140px var(--gutter); }
 .canary { background: var(--canary); } .pink { background: var(--pink); } .carbon { background: var(--carbon); color: var(--white); }
